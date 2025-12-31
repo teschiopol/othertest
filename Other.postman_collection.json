@@ -1,0 +1,144 @@
+{
+	"info": {
+		"_postman_id": "2b5e1bee-fdf6-4fd6-b9db-5598b8d28ad8",
+		"name": "Other",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "48735930",
+		"_collection_link": "https://pabloconco10-5326311.postman.co/workspace/Paolo-Concolato's-Workspace~1415e744-75d2-491f-8610-bbb1a34a2e68/collection/48735930-2b5e1bee-fdf6-4fd6-b9db-5598b8d28ad8?action=share&source=collection_link&creator=48735930"
+	},
+	"item": [
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"junior\",\n    \"password\": \"Password123!\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:5050/api/auth/login"
+			},
+			"response": []
+		},
+		{
+			"name": "AI Chat",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": {
+						"token": "{{JUNIOR}}"
+					}
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"My email is john.doe@example.com and SSN is 123-45-6789\"\n  }\n  ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:5050/api/ai/chat"
+			},
+			"response": []
+		},
+		{
+			"name": "User profile",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": {
+						"token": "{{JUNIOR}}"
+					}
+				},
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:5050/api/user/profile"
+			},
+			"response": []
+		},
+		{
+			"name": "Logs",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": {
+						"token": "{{ADMIN}}"
+					}
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5050/api/admin/logs?department=Finance&pii_detected=true&limit=50",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5050",
+					"path": [
+						"api",
+						"admin",
+						"logs"
+					],
+					"query": [
+						{
+							"key": "department",
+							"value": "Finance"
+						},
+						{
+							"key": "pii_detected",
+							"value": "true"
+						},
+						{
+							"key": "limit",
+							"value": "50"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "ADMIN",
+			"value": ""
+		},
+		{
+			"key": "JUNIOR",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
