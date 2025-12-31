@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: flask_postgres
+    environment:
+      POSTGRES_DB: flask_db
+      POSTGRES_USER: flask_user
+      POSTGRES_PASSWORD: flask_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5452:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flask_user -d flask_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flask_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: flask_redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - flask_network
+
+  flask:
+    build: .
+    container_name: flask_app
+    environment:
+      FLASK_APP: app.py
+      FLASK_ENV: development
+      DATABASE_URL: postgresql://flask_user:flask_password@postgres:5432/flask_db
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: e288Vddcf2QR5hxrwdvehzQ3CA6n0lG1S1VxLUIhscU
+    ports:
+      - "5050:5000"
+    volumes:
+      - .:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - flask_network
+    command: flask run --host=0.0.0.0 --debug
+
+networks:
+  flask_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
